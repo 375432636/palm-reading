@@ -1,0 +1,46 @@
+[project]
+name = "deep-edge-palm-reading"
+version = "0.1.0"
+description = "AI 手相识别工具 - 通过 VLLM 分析手掌照片"
+authors = [{ name = "Palm Reading Team" }]
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.28.0",
+]
+
+[project.scripts]
+deep-palm-reading = "deep_edge_palm_reading.cli:main"
+
+[tool.uv]
+package = true
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0",
+    "black>=24.0",
+    "isort>=5.13",
+    "httpx>=0.28.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src/deep_edge_palm_reading"]
+omit = ["__init__.py"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.black]
+line-length = 100
+target-version = ["py311", "py312", "py313", "py314"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
